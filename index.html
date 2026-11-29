@@ -57,7 +57,9 @@
 
   .band { background: var(--card); }
   .map .text { max-width: 36em; margin-bottom: 32px; }
-  .map img { border-radius: 18px; border: 1px solid var(--line); width: 100%; }
+  .map-shots { display: grid; grid-template-columns: 16fr 4.5fr; gap: 24px; align-items: start; }
+  .map-shots img { border-radius: 18px; border: 1px solid var(--line); width: 100%; }
+  .map-shots .globe { border-radius: 22px; }
 
   .wrist .wrap { display: grid; grid-template-columns: auto 1fr; gap: 56px; align-items: center; }
   .wrist img { width: 240px; border-radius: 50%; border: 5px solid #000; }
@@ -75,6 +77,8 @@
     h1 { font-size: 2.6em; }
     .brand img { width: 68px; height: 68px; border-radius: 17px; }
     .trio { grid-template-columns: 1fr; gap: 48px; }
+    .map-shots { grid-template-columns: 1fr; justify-items: center; }
+    .map-shots .globe { max-width: 260px; }
     .wrist .wrap { grid-template-columns: 1fr; gap: 28px; justify-items: center; }
     .wrist img { width: 200px; }
   }
@@ -116,7 +120,7 @@
       <p>Swipe to change what the graph shows: temperature, rain, wind, clouds, UV, air quality, the sun and the moon.</p>
     </figure>
     <figure>
-      <img src="shots/phone-warnings.webp" width="640" height="1385" alt="Wind and flood warnings as pills under the temperature">
+      <img src="shots/phone-warnings.webp" width="640" height="1280" alt="Wind and coastal flood warnings as pills over the rain strip and map">
       <h3>Official warnings</h3>
       <p>Warnings come from the weather service of the country you're in. They show on the forecast, and you get a notification.</p>
     </figure>
@@ -134,7 +138,10 @@
       <h2>Rain, and where it's going</h2>
       <p class="muted">A strip under the sky shows the rain in the next hours. The map plays it forward. It also shows clouds, wind, temperature, air quality, UV, warnings, and tropical storms.</p>
     </div>
-    <img src="shots/tablet-map.webp" width="1800" height="1013" alt="The rain map around New York, with its layers along the top and its timeline below">
+    <div class="map-shots">
+      <img src="shots/tablet-map.webp" width="1800" height="1013" alt="The rain map around New York, with its layers along the top and its timeline below">
+      <img class="globe" src="shots/phone-globe.webp" width="640" height="1280" alt="The rain map zoomed out to the globe, showing rain and snow bands across Asia and the Pacific">
+    </div>
   </div>
 </section>
 
