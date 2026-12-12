@@ -27,6 +27,10 @@
     </style>
 </head>
 <body>
+<script>
+    // Keeps the page's files, so it opens offline.
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
 <script src="web.js"></script>
 </body>
 </html>
