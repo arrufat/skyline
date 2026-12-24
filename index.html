@@ -64,6 +64,10 @@
   .wrist img { width: 240px; border-radius: 50%; border: 5px solid #000; }
   .wrist .text { max-width: 32em; }
 
+  .car .text { max-width: 36em; margin-bottom: 32px; }
+  .car-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .car-shots img { border-radius: 18px; border: 1px solid var(--line); width: 100%; }
+
   .why .wrap { max-width: 760px; }
   .why p { font-size: 1.15em; }
   .why p:last-child { margin: 0; }
@@ -80,6 +84,7 @@
     .map-shots .globe { max-width: 260px; }
     .wrist .wrap { grid-template-columns: 1fr; gap: 28px; justify-items: center; }
     .wrist img { width: 200px; }
+    .car-shots { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -95,7 +100,7 @@
           <p class="tagline">The sky, hour by hour</p>
         </div>
       </div>
-      <p class="lead">A free weather app for Android phones, tablets, and watches. It shows the sky now, and the hours ahead on one graph.</p>
+      <p class="lead">A free weather app for Android phones, tablets, watches, and Android Auto. It shows the sky now, and the hours ahead on one graph.</p>
       <div class="get">
         <a class="badge" href="https://play.google.com/store/apps/details?id=io.arrufat.skyline"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play"></a>
         <a class="pill" href="app/">Web app</a>
@@ -152,7 +157,20 @@
   </div>
 </section>
 
-<section class="band why">
+<section class="band car">
+  <div class="wrap">
+    <div class="text">
+      <h2>In your car</h2>
+      <p class="muted">Android Auto shows your places over a rain map, each with its sky and temperature now. Open a place to see its days beside the forecast graph, with tabs and a 1 h / 2 h toggle, kept still while you drive.</p>
+    </div>
+    <div class="car-shots">
+      <img src="shots/car-places.webp" width="800" height="400" alt="Your places in Android Auto over a rain map around Munich">
+      <img src="shots/car-today.webp" width="800" height="400" alt="Today's forecast graph beside the list of days in Android Auto">
+    </div>
+  </div>
+</section>
+
+<section class="why">
   <div class="wrap">
     <h2>Why it's free</h2>
     <p>I've used Android weather apps for more than 15 years. Most were hard to read, or kept the good parts behind a subscription. So I made the one I always wanted. Its forecasts come from free, open data such as Open-Meteo, so Skyline is free too.</p>
