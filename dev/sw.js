@@ -1,12 +1,16 @@
 // The page's own files from the network, else the last copy, so the installed app opens offline on its last forecasts
 // (kept in local storage). Other sites' answers pass untouched.
-const CACHE = 'skyline-page';
+// Scoped per registration path so /app/ and /dev/ on the same origin don't share or prune each other's cache.
+const CACHE = 'skyline-page:' + new URL(self.registration.scope).pathname;
 // A copy no visit has fetched for this long is an older build's.
 const UNUSED_MS = 30 * 24 * 60 * 60 * 1000;
 
 self.addEventListener('install', () => self.skipWaiting());
 
-self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (event) => event.waitUntil(
+    // The cache's name before it was per path.
+    Promise.all([caches.delete('skyline-page'), self.clients.claim()]),
+));
 
 self.addEventListener('fetch', (event) => {
     const request = event.request;
